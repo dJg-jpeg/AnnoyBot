@@ -1,0 +1,14 @@
+[project]
+name = "annoybot"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+preview = true

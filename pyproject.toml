@@ -2,13 +2,55 @@
 name = "annoybot"
 version = "0.1.0"
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "aiogram>=3.34.0",
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "tzdata>=2026.6",
+]
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6.170.28",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
+    "testcontainers[postgresql]>=4.15.0",
 ]
 
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
 [tool.ruff.lint]
-select = ["E", "F", "W", "I"]
 preview = true
+select = [
+    "E", "F", "W", "I",
+    "UP",     # modern syntax for the target Python
+    "B",      # bugbear: likely bugs
+    "SIM",    # simplifications
+    "RUF",    # ruff-specific
+    "N",      # naming
+    "DTZ",    # naive datetimes: we store everything tz-aware
+    "ASYNC",  # blocking calls in async code
+    "PT",     # pytest style
+]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

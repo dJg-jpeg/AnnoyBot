@@ -13,7 +13,8 @@ class User:
     tg_id: int  # Telegram user id: the key we look users up by
     name: str
     tasks: list[Task] = field(default_factory=list)
-    _next_task_id: int = 1  # per-user counter, so ids are unique inside one user
+    # Per-user counter, so ids are unique inside one user.
+    _next_task_id: int = field(default=1, init=False, repr=False)
 
     def add_task(self, title: str) -> Task:
         task = Task(id=self._next_task_id, title=title)
@@ -25,7 +26,7 @@ class User:
         return next((t for t in self.tasks if t.id == task_id), None)
 
     def open_tasks(self) -> list[Task]:
-        return [t for t in self.tasks]
+        return [t for t in self.tasks if not t.is_done]
 
 
 class UserStore:
@@ -34,14 +35,12 @@ class UserStore:
     def __init__(self) -> None:
         self._users: dict[int, User] = {}
 
-    def get_or_create(self, tg_id: int, name: str) -> User:
-        user = self._users.get(tg_id)
-        if user is None:
-            user = User(tg_id=tg_id, name=name)
-            self._users[tg_id] = user
+    def create_user(self, tg_id: int, name: str) -> User:
+        user = User(tg_id=tg_id, name=name)
+        self._users[tg_id] = user
         return user
 
-    def get(self, tg_id: int) -> User | None:
+    def get_user(self, tg_id: int) -> User | None:
         return self._users.get(tg_id)
 
     def all(self) -> list[User]:

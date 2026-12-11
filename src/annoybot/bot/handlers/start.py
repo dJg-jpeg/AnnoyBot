@@ -16,6 +16,5 @@ async def on_start(message: Message, users: UserStore, state: FSMContext) -> Non
     if message.from_user is None:
         return
     name = message.from_user.full_name
-    if not users.get_user(tg_id=message.from_user.id):
-        users.create_user(tg_id=message.from_user.id, name=name)
+    users.create_user(tg_id=message.from_user.id, name=name)
     await message.answer(texts.GREETING.format(name=name), reply_markup=reply_keyboard())

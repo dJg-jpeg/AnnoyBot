@@ -7,6 +7,9 @@ class Task:
     title: str
     is_done: bool = False
 
+    def complete(self) -> None:
+        self.is_done = True
+
 
 @dataclass(slots=True)
 class User:

@@ -10,8 +10,10 @@ class UserStore:
         self._users: dict[int, User] = {}
 
     def create_user(self, tg_id: int, name: str) -> User:
-        user = User(tg_id=tg_id, name=name)
-        self._users[tg_id] = user
+        user = self.get_user(tg_id)
+        if not user:
+            user = User(tg_id=tg_id, name=name)
+            self._users[tg_id] = user
         return user
 
     def get_user(self, tg_id: int) -> User | None:
